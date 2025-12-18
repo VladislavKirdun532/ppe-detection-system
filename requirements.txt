@@ -1,0 +1,9 @@
+Django==4.2.7
+Pillow==10.0.0
+numpy==1.24.3
+opencv-python-headless==4.8.1.78
+inference-sdk==0.9.12
+python-dotenv==1.0.0
+django-crispy-forms==2.0
+crispy-bootstrap5==0.7
+requests==2.31.0

@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block title %}Админ-панель - Контроль СИЗ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h2><i class="fas fa-user-shield"></i> Административная панель</h2>
+            </div>
+            <div class="card-body">
+                <h4>Общая статистика системы</h4>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-card bg-primary text-white">
+                            <div class="stat-number">{{ total_users }}</div>
+                            <div class="stat-label">Пользователей</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card bg-success text-white">
+                            <div class="stat-number">{{ total_images }}</div>
+                            <div class="stat-label">Изображений</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card bg-info text-white">
+                            <div class="stat-number">{{ total_results }}</div>
+                            <div class="stat-label">Обработок</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card bg-warning text-white">
+                            <div class="stat-number">{{ models.count }}</div>
+                            <div class="stat-label">Моделей</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- НОВЫЙ БЛОК (вставьте сюда) -->
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-robot"></i> Информация о модели</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info">
+                                    <h6><i class="fas fa-info-circle"></i> Текущая модель Roboflow:</h6>
+                                    <p><strong>ID модели:</strong> {{ settings.ROBOFLOW_MODEL_ID }}</p>
+                                    <p><strong>API URL:</strong> https://serverless.roboflow.com</p>
+                                    <p><strong>Статус:</strong> <span class="badge bg-success">Активна</span></p>
+                                </div>
+
+                                <div class="mt-3">
+                                    <h6>Доступные модели:</h6>
+                                    <div class="list-group">
+                                        {% for model in models %}
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <strong>{{ model.name }}</strong>
+                                                        <br>
+                                                        <small class="text-muted">ID: {{ model.model_id }}</small>
+                                                        <br>
+                                                        <small class="text-muted">Версия: {{ model.version }}</small>
+                                                    </div>
+                                                    <div>
+                                                        {% if model.is_active %}
+                                                            <span class="badge bg-success">Активна</span>
+                                                        {% else %}
+                                                            <span class="badge bg-secondary">Не активна</span>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% empty %}
+                                            <div class="list-group-item">
+                                                <p class="text-muted mb-0">Нет сохраненных моделей</p>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-comments"></i> Управление отзывами</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-warning">
+                                    <h6><i class="fas fa-exclamation-circle"></i> Последние отзывы пользователей:</h6>
+                                    <p>Просматривайте и анализируйте обратную связь от пользователей</p>
+                                </div>
+
+                                {% if recent_feedbacks %}
+                                    <h6>Последние 5 отзывов:</h6>
+                                    <div class="list-group">
+                                        {% for feedback in recent_feedbacks %}
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between">
+                                                    <div>
+                                                        <strong>{{ feedback.user.username }}</strong>
+                                                        <div>
+                                                            {% for i in "12345" %}
+                                                                {% if forloop.counter <= feedback.rating %}
+                                                                    <i class="fas fa-star text-warning"></i>
+                                                                {% else %}
+                                                                    <i class="far fa-star text-warning"></i>
+                                                                {% endif %}
+                                                            {% endfor %}
+                                                        </div>
+                                                    </div>
+                                                    <small class="text-muted">{{ feedback.created_at|timesince }} назад</small>
+                                                </div>
+                                                {% if feedback.comment %}
+                                                    <p class="mb-0 small mt-1">{{ feedback.comment|truncatechars:100 }}</p>
+                                                {% endif %}
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted">Нет отзывов</p>
+                                {% endif %}
+
+                                <div class="mt-3 text-center">
+                                    <a href="{% url 'admin_feedback' %}" class="btn btn-primary">
+                                        <i class="fas fa-comments"></i> Просмотреть все отзывы
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Быстрые действия -->
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5><i class="fas fa-bolt"></i> Быстрые действия</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <a href="{% url 'admin_feedback' %}" class="btn btn-outline-primary">
+                                        <i class="fas fa-comments"></i> Управление отзывами
+                                    </a>
+                                    <a href="/admin/" class="btn btn-outline-secondary">
+                                        <i class="fas fa-cog"></i> Расширенная админ-панель Django
+                                    </a>
+                                    <a href="{% url 'detection_interface' %}" class="btn btn-outline-success">
+                                        <i class="fas fa-camera"></i> Тестирование распознавания
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- КОНЕЦ НОВОГО БЛОКА -->
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Последние загрузки</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Пользователь</th>
+                                                <th>Дата</th>
+                                                <th>Статус</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for image in recent_images %}
+                                                <tr>
+                                                    <td>{{ image.user.username }}</td>
+                                                    <td>{{ image.upload_date|date:"d.m.Y H:i" }}</td>
+                                                    <td>
+                                                        {% if image.result %}
+                                                            <span class="badge bg-success">Обработано</span>
+                                                        {% else %}
+                                                            <span class="badge bg-warning">В очереди</span>
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Статистика пользователей</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Пользователь</th>
+                                                <th>Изображений</th>
+                                                <th>Обнаружено</th>
+                                                <th>С масками</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for stat in user_stats %}
+                                                <tr>
+                                                    <td>{{ stat.user.username }}</td>
+                                                    <td>{{ stat.total_images_processed }}</td>
+                                                    <td>{{ stat.total_persons_detected }}</td>
+                                                    <td>{{ stat.total_with_mask }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Распознавание - Контроль СИЗ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2><i class="fas fa-camera"></i> Интерфейс распознавания</h2>
+            </div>
+            <div class="card-body">
+                <h4>Загрузка изображения</h4>
+                <p class="text-muted">Загрузите изображение для обнаружения людей и проверки наличия масок.</p>
+                
+                <form method="post" enctype="multipart/form-data" id="uploadForm">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="id_image" class="form-label">Выберите изображение:</label>
+                        {{ form.image }}
+                        <div class="form-text">Поддерживаемые форматы: JPG, PNG, JPEG</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary btn-lg" id="uploadButton">
+                            <i class="fas fa-upload"></i> Загрузить и обработать
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-4" id="loading" style="display: none;">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Загрузка...</span>
+                        </div>
+                        <p class="mt-2">Обработка изображения...</p>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-4">
+                    <h5><i class="fas fa-info-circle"></i> Информация</h5>
+                    <ul>
+                        <li>Изображения сохраняются в вашем профиле</li>
+                        <li>Вы можете просматривать историю обработки в разделе "Статистика"</li>
+                        <li>Обработка выполняется с помощью модели Roboflow</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('uploadForm').addEventListener('submit', function() {
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('uploadButton').disabled = true;
+});
+</script>
+{% endblock %}

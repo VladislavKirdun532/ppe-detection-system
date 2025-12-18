@@ -1,0 +1,46 @@
+# Файл .gitignore - что НЕ загружать на GitHub
+
+# Виртуальное окружение
+venv/
+env/
+.venv/
+
+# База данных
+*.sqlite3
+db.sqlite3
+
+# Медиа файлы (загружаемые пользователями)
+media/
+
+# Файлы IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Окружение и настройки
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Логи
+*.log
+
+# Временные файлы
+*.tmp
+*.temp
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Файлы миграций Django (можно включить, но лучше нет)
+# !ppe_app/migrations/
+# !ppe_app/migrations/__init__.py

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - Контроль СИЗ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2><i class="fas fa-hard-hat"></i> Добро пожаловать в систему контроля СИЗ</h2>
+            </div>
+            <div class="card-body">
+                <h4 class="card-title">О системе</h4>
+                <p class="card-text">
+                    Система контроля средств индивидуальной защиты использует современные технологии 
+                    компьютерного зрения для автоматического обнаружения людей и проверки наличия масок.
+                </p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-camera"></i> Распознавание изображений</h5>
+                                <p class="card-text">Загружайте изображения для автоматического анализа и обнаружения людей в масках.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-chart-bar"></i> Статистика в реальном времени</h5>
+                                <p class="card-text">Получайте подробную статистику по распознаванию и анализируйте результаты.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-user-shield"></i> Административная панель</h5>
+                                <p class="card-text">Для администраторов: управление моделями, пользователями и статистикой системы.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-comments"></i> Обратная связь</h5>
+                                <p class="card-text">Оставляйте отзывы о качестве распознавания для улучшения системы.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'detection_interface' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play-circle"></i> Начать распознавание
+                        </a>
+                    {% else %}
+                        <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-user-plus"></i> Зарегистрироваться
+                        </a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-sign-in-alt"></i> Войти
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4>Как это работает</h4>
+            </div>
+            <div class="card-body">
+                <ol class="list-group list-group-numbered">
+                    <li class="list-group-item">Загрузите изображение с помощью интерфейса распознавания</li>
+                    <li class="list-group-item">Система автоматически обработает изображение с помощью модели Roboflow</li>
+                    <li class="list-group-item">Получите результаты с выделенными объектами и статистикой</li>
+                    <li class="list-group-item">Оцените качество распознавания через систему обратной связи</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

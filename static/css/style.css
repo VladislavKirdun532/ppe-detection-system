@@ -1,0 +1,517 @@
+/* static/css/style.css */
+
+/* Основные стили */
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding-bottom: 20px;
+}
+
+/* Навигация */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(90deg, #1a2980 0%, #26d0ce 100%) !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: white !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-brand i {
+    font-size: 1.8rem;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    padding: 8px 15px !important;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Карточки */
+.card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background: linear-gradient(90deg, var(--primary-color), #0b5ed7);
+    color: white;
+    border-bottom: none;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+}
+
+.card-header h2, .card-header h3, .card-header h4, .card-header h5 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Кнопки */
+.btn {
+    border-radius: var(--border-radius);
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--primary-color), #0b5ed7);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #0b5ed7, #0a58ca);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+}
+
+.btn-lg {
+    padding: 12px 35px;
+    font-size: 1.1rem;
+}
+
+/* Статистические карточки */
+/* =========================================== */
+/* СТИЛИ ДЛЯ КАРТОЧЕК СТАТИСТИКИ */
+/* =========================================== */
+
+/* ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ КАРТОЧЕК */
+.stat-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    margin: 10px 0;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ЦВЕТНЫЕ КАРТОЧКИ */
+.stat-card.bg-primary,
+.stat-card.bg-success,
+.stat-card.bg-danger,
+.stat-card.bg-warning,
+.stat-card.bg-info {
+    /* Цвета фона задаются в HTML классами bg-* */
+}
+
+/* БЕЛЫЕ ТЕКСТЫ НА ЦВЕТНЫХ КАРТОЧКАХ */
+.stat-card.bg-primary .stat-number,
+.stat-card.bg-primary .stat-label,
+.stat-card.bg-success .stat-number,
+.stat-card.bg-success .stat-label,
+.stat-card.bg-danger .stat-number,
+.stat-card.bg-danger .stat-label,
+.stat-card.bg-warning .stat-number,
+.stat-card.bg-warning .stat-label,
+.stat-card.bg-info .stat-number,
+.stat-card.bg-info .stat-label {
+    color: white !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ЧИСЛА - БОЛЬШИЕ И БЕЛЫЕ */
+.stat-number {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 5px;
+    color: #212529; /* По умолчанию темный для светлого фона */
+}
+
+/* МЕТКИ - МАЛЕНЬКИЕ И БЕЛЫЕ */
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6c757d; /* По умолчанию серый для светлого фона */
+}
+
+/* Для светлых карточек (белый фон) - темный текст */
+.stat-card.bg-light .stat-number {
+    color: #212529 !important;
+    background: linear-gradient(90deg, var(--primary-color), #26d0ce);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+.stat-card.bg-light .stat-label {
+    color: #6c757d !important;
+    text-shadow: none;
+}
+
+/* ПРИНУДИТЕЛЬНЫЕ СТИЛИ - гарантия белого текста */
+div[class*="bg-"]:not(.bg-light) .stat-number,
+div[class*="bg-"]:not(.bg-light) .stat-label {
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+}
+
+/* Специально для карточек в админ-панели и статистике */
+.card .stat-card .stat-number,
+.card .stat-card .stat-label {
+    color: inherit;
+}
+
+/* Изображения */
+.img-fluid {
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 3px solid white;
+}
+
+/* Формы */
+.form-control, .form-select {
+    border-radius: var(--border-radius);
+    border: 2px solid #e9ecef;
+    padding: 12px 15px;
+    transition: var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 8px;
+}
+
+/* Таблицы */
+.table {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+}
+
+.table thead {
+    background: linear-gradient(90deg, var(--primary-color), #0b5ed7);
+    color: white;
+}
+
+.table th {
+    border: none;
+    font-weight: 600;
+    padding: 15px;
+}
+
+.table td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* Баджи */
+.badge {
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Алерты */
+.alert {
+    border-radius: var(--border-radius);
+    border: none;
+    padding: 15px 20px;
+    box-shadow: var(--box-shadow);
+}
+
+.alert-info {
+    background: linear-gradient(90deg, #d1ecf1, #bee5eb);
+    color: #0c5460;
+}
+
+.alert-success {
+    background: linear-gradient(90deg, #d4edda, #c3e6cb);
+    color: #155724;
+}
+
+/* Футер */
+.footer {
+    background: linear-gradient(90deg, #1a2980 0%, #26d0ce 100%);
+    color: white;
+    padding: 30px 0;
+    margin-top: 50px;
+    border-top: 5px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer h5 {
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.footer p {
+    opacity: 0.9;
+}
+
+/* Списки */
+.list-group-item {
+    border: none;
+    padding: 15px 20px;
+    border-radius: var(--border-radius) !important;
+    margin-bottom: 10px;
+    background: var(--light-color);
+    transition: var(--transition);
+}
+
+.list-group-item:hover {
+    background: rgba(13, 110, 253, 0.1);
+    transform: translateX(5px);
+}
+
+.list-group-numbered {
+    counter-reset: item;
+}
+
+.list-group-numbered .list-group-item:before {
+    content: counter(item) ". ";
+    counter-increment: item;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+/* Загрузка */
+#loading {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    text-align: center;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .card-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .stat-number {
+        font-size: 2.2rem;
+    }
+
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+}
+
+/* Специфичные стили для приложения */
+.upload-area {
+    border: 3px dashed var(--primary-color);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    text-align: center;
+    background: rgba(13, 110, 253, 0.05);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    background: rgba(13, 110, 253, 0.1);
+    border-color: #0b5ed7;
+}
+
+.upload-area i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.result-image-container {
+    position: relative;
+    margin: 20px 0;
+}
+
+.image-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Стили для форм обратной связи */
+.feedback-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-left: 5px solid var(--primary-color);
+}
+
+.feedback-rating {
+    color: #ffc107;
+    font-size: 1.2rem;
+}
+
+/* Стили для таблицы в админке */
+.admin-table {
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+}
+
+/* Прогресс-бар */
+.progress {
+    height: 10px;
+    border-radius: 5px;
+    background-color: #e9ecef;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--primary-color), #26d0ce);
+    border-radius: 5px;
+}
+
+/* Иконки */
+.icon-large {
+    font-size: 1.5rem;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* Ховер-эффекты для карточек статистики */
+.bg-success.text-white:hover {
+    background: linear-gradient(90deg, #157347, #198754) !important;
+}
+
+.bg-danger.text-white:hover {
+    background: linear-gradient(90deg, #bb2d3b, #dc3545) !important;
+}
+
+.bg-info.text-white:hover {
+    background: linear-gradient(90deg, #0ba6cc, #0dcaf0) !important;
+}
+
+.bg-primary.text-white:hover {
+    background: linear-gradient(90deg, #0b5ed7, #0d6efd) !important;
+}
+
+/* Стили для заголовков */
+.page-title {
+    text-align: center;
+    margin: 30px 0;
+    color: var(--dark-color);
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.page-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), #26d0ce);
+    border-radius: 2px;
+}
+
+/* Анимация пульсации для важных элементов */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(13, 110, 253, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+.stat-card.bg-primary .stat-number,
+.stat-card.bg-success .stat-number,
+.stat-card.bg-danger .stat-number,
+.stat-card.bg-warning .stat-number,
+.stat-card.bg-info .stat-number {
+    color: white !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
